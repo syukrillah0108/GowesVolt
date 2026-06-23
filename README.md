@@ -2,24 +2,29 @@
 
 ![Teks Alternatif](./IMG/main.png)
 
-### 1️⃣ : SUMBERDAYA
+### 1️⃣ BLOK 1: SUMBERDAYA
 
 Blok ini berisi 5 komponen utama untuk ekstraksi dan penyimpanan energi fisik.
 
 * **1. Sepeda:**
-  * Satu unit sepeda statis (bisa dari sepeda bekas).
-  * Sistem mekanik  *custom* : rantai atau v-belt,  *pulley* , dan dudukan khusus untuk menyambungkan putaran roda/pedal ke as motor DC.
-* **2. Motor DC:**
-  * Motor DC Magnet Permanen (PMDC) berkapasitas 250W - 350W (biasanya copotan sepeda listrik atau  *treadmill* ).
-  * Dioda *Blocking* (misal: Dioda Schottky 10A-20A) dipasang di kabel positif (+) output motor untuk mencegah arus balik.
-* **3. Step Down:**
+
+  * Satu unit sepeda statis (bisa menggunakan rangka sepeda bekas yang dimodifikasi).
+  * Sistem mekanik  *custom* : rantai atau v-belt,  *pulley* , dan dudukan khusus untuk menyambungkan putaran roda/pedal ke as motor DC guna mentransmisikan energi kinetik.
+* **2. Motor DC (Sebagai Generator):**
+
+  * Motor DC Magnet Permanen (PMDC) berkapasitas 250W - 350W (biasanya copotan motor sepeda listrik atau dinamo  *treadmill* ).
+  * Dioda *Blocking* (misal: Dioda Schottky 10A-20A) dipasang secara seri di kabel positif (+) output motor untuk mencegah arus balik dari sistem ke motor saat sepeda tidak digowes.
+* **3. Step Down (Buck Converter):**
+
   * Modul *High Power Buck Converter* (Step Down Adjustable).
-  * Spesifikasi disarankan: 20A / 300W. Digunakan untuk membatasi tegangan liar dari motor DC menjadi tegangan stabil (misal maksimal 15V) sebelum masuk ke  *controller* .
+  * Spesifikasi disarankan: 20A / 300W. Digunakan untuk menurunkan dan menstabilkan tegangan liar dari putaran motor DC (yang bisa fluktuatif hingga 40V+ saat digowes cepat) menjadi tegangan yang aman (misal diset maksimal 14.6V) sebelum masuk ke  *Charge Controller* .
 * **4. Charge Controller:**
-  * Modul *Solar Charge Controller* (SCC) tipe PWM atau MPPT berkapasitas 10A atau 20A. Berfungsi mengatur pengisian arus ke aki agar awet.
-* **5. Baterai & Inverter:**
-  * **Baterai:** Aki VRLA ( *Deep Cycle* ) 12V (kapasitas 20Ah hingga 50Ah) atau baterai Lithium yang setara.
-  * **Inverter:** *Inverter DC to AC Pure Sine Wave (PSW)* dengan kapasitas 300W atau 500W (mengubah tegangan baterai 12V DC menjadi 220V AC untuk keperluan stopkontak/beban berat).
+
+  * Modul *Solar Charge Controller* (SCC) tipe MPPT (direkomendasikan) atau PWM berkapasitas 20A. Berfungsi mengatur arus pengisian ( *charging* ) ke baterai secara cerdas agar pengisian optimal dan mencegah baterai dari kerusakan.
+* **5. Baterai LiFePO4 & Inverter:**
+
+  * **Baterai:** Baterai **LiFePO4 (Lithium Iron Phosphate)** 12V (kapasitas 50Ah - 100Ah). Baterai jenis ini dipilih karena ketahanannya yang sangat tinggi (mencapai 3000+ siklus  *charge-discharge* ) dan sangat toleran terhadap pengisian energi yang fluktuatif ( *Partial State of Charge* ) khas energi gowesan. Wajib dilengkapi dengan modul **BMS (Battery Management System)** di dalamnya untuk *balancing* antar sel baterai dan proteksi  *overcharge/over-discharge* .
+  * **Inverter:** *Inverter DC to AC Pure Sine Wave (PSW)* dengan kapasitas 300W atau 500W. Berfungsi mengubah tegangan baterai (12V DC) menjadi tegangan listrik standar (220V AC) untuk menyuplai perangkat beban berat, fasilitas umum, dan stopkontak UMKM.
 
 ### 2️⃣ : KONTROLER
 
